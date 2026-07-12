@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenis | BetSport</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#020617;
+color:white;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#0f172a;
+padding:15px;
+text-align:center;
+z-index:1000;
+}
+
+header button{
+position:absolute;
+left:20px;
+top:10px;
+background:#22c55e;
+border:none;
+padding:8px 15px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+.layout{
+display:flex;
+margin-top:80px;
+min-height:100vh;
+}
+
+.sidebar{
+width:20%;
+padding:15px;
+}
+
+.card{
+background:#0f172a;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.main{
+width:60%;
+padding:15px;
+}
+
+.match{
+background:#0f172a;
+padding:15px;
+border-radius:12px;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.match:hover{
+background:#111827;
+}
+
+.teams{
+font-size:14px;
+}
+
+.score{
+color:#22c55e;
+font-weight:bold;
+}
+
+.odds{
+display:flex;
+gap:10px;
+}
+
+.odds div{
+background:#111827;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.odds div:hover{
+background:#22c55e;
+}
+
+.ticket{
+width:20%;
+padding:15px;
+}
+
+.ticket-box{
+background:#0f172a;
+padding:15px;
+border-radius:12px;
+}
+
+footer{
+background:#1e293b;
+padding:30px;
+margin-top:20px;
+}
+
+.footer-contenido{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.footer-col{
+max-width:200px;
+}
+
+.footer-col h3{
+color:#22c55e;
+margin-bottom:10px;
+}
+
+.footer-col a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.footer-col a:hover{
+color:#22c55e;
+}
+
+.footer-col p{
+font-size:14px;
+color:#cbd5f5;
+}
+
+.copy{
+text-align:center;
+margin-top:20px;
+font-size:14px;
+color:#cbd5f5;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+.layout{
+flex-direction:column;
+}
+.sidebar, main{
+width:100%;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+<button onclick="window.location.href='principal.html'">⬅ Volver</button>
+<h2>🎾 BetSport Tenis</h2>
+</header>
+
+<div class="layout">
+
+<div class="sidebar">
+<div class="card">
+<h3>LIGAS</h3>
+<p>🇺🇸 ATP</p>
+<p>🇲🇽 Challenger</p>
+<p>🇪🇸 WTA</p>
+</div>
+
+<div class="card">
+<img src="img/kol.png">
+</div>
+
+<div class="card">
+<img src="img/chica.png">
+</div>
+</div>
+
+<div class="main">
+
+<h3>🔥 ENCUENTROS DESTACADOS</h3>
+
+<div class="match">
+<div>
+<div class="score">1 - 1</div>
+<div class="teams">Carlos Alcaraz vs Novak Djokovic</div>
+</div>
+<div class="odds">
+<div>-120</div>
+<div>+110</div>
+</div>
+</div>
+
+<div class="match">
+<div>
+<div class="score">2 - 0</div>
+<div class="teams">Rafael Nadal vs Daniil Medvedev</div>
+</div>
+<div class="odds">
+<div>-150</div>
+<div>+130</div>
+</div>
+</div>
+
+<h3>🇲🇽 MÉXICO</h3>
+
+<div class="match">
+<div>
+<div class="teams">Rodrigo Pacheco vs Rival MX</div>
+</div>
+<div class="odds">
+<div>-105</div>
+<div>-105</div>
+</div>
+</div>
+
+<div class="match">
+<div>
+<div class="teams">Santiago González (Dobles) vs Equipo Rival</div>
+</div>
+<div class="odds">
+<div>+140</div>
+<div>-160</div>
+</div>
+</div>
+
+<h3>🇪🇸 ESPAÑA</h3>
+
+<div class="match">
+<div>
+<div class="teams">Pablo Carreño vs Roberto Bautista</div>
+</div>
+<div class="odds">
+<div>+120</div>
+<div>-140</div>
+</div>
+</div>
+
+<div class="match">
+<div>
+<div class="teams">Alejandro Davidovich vs Rival</div>
+</div>
+<div class="odds">
+<div>-110</div>
+<div>-110</div>
+</div>
+</div>
+
+<h3>⚡ PARTIDOS ÉPICOS</h3>
+
+<div class="match">
+<div>
+<div class="teams">Jannik Sinner vs Stefanos Tsitsipas</div>
+</div>
+<div class="odds">
+<div>-130</div>
+<div>+115</div>
+</div>
+</div>
+
+<div class="match">
+<div>
+<div class="teams">Alexander Zverev vs Casper Ruud</div>
+</div>
+<div class="odds">
+<div>-125</div>
+<div>+105</div>
+</div>
+</div>
+
+</div>
+
+<div class="ticket">
+<div class="ticket-box">
+<h3>🧾 TU BOLETO</h3>
+<p>Total: $0</p>
+</div>
+
+<div class="card">
+<img src="img/fut.png">
+</div>
+</div>
+
+</div>
+
+<footer>
+
+<div class="footer-contenido">
+
+<div class="footer-col">
+<h3>📌 BetSport.mx</h3>
+<p>La mejor plataforma de apuestas deportivas en línea.</p>
+</div>
+
+<div class="footer-col">
+<h3>🔗 Enlaces</h3>
+<a href="#">Inicio</a><br>
+<a href="#">En Vivo</a><br>
+</div>
+
+<div class="footer-col">
+<h3>📄 Legal</h3>
+<a href="#">Términos</a><br>
+<a href="#">Privacidad</a><br>
+<a href="#">Juego Responsable</a>
+</div>
+
+<div class="footer-col">
+<h3>📱 Redes</h3>
+<a href="#">Facebook</a><br>
+<a href="#">Instagram</a><br>
+<a href="#">TikTok</a>
+</div>
+
+<div class="footer-col">
+<h3>📞 Contacto</h3>
+<p>soporte@betsport.mx</p>
+<p>+52 55 1234 5678</p>
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 BetSport.mx | +18 | Juega responsable
+</div>
+
+</footer>
+</body>
+</html>

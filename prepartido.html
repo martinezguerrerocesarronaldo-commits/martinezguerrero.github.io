@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apuestas Pre-Partido | BetSport.mx</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+/* HEADER */
+
+header{
+background:#1e293b;
+padding:15px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+/* BOTON VOLVER */
+
+.btn-volver{
+position:absolute;
+top:10px;
+left:10px;
+background:#334155;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+/* PANEL SUPERIOR FIJO */
+
+.panel-img{
+width:100%;
+padding:20px;
+box-sizing:border-box;
+position:sticky;
+top:0;
+z-index:1000;
+background:#0f172a;
+}
+
+.panel-img img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+
+.panel-img img:hover{
+transform:scale(1.02);
+box-shadow:0 0 20px #22c55e;
+}
+
+/* LAYOUT */
+
+.layout{
+display:flex;
+gap:20px;
+padding:20px;
+}
+
+.partidos{
+width:65%;
+}
+
+.boleto{
+width:35%;
+background:#1e293b;
+padding:15px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,0.4);
+height:fit-content;
+}
+
+/* PARTIDOS */
+
+.partido-pro{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 6px 20px rgba(0,0,0,0.4);
+transition:0.3s;
+}
+
+.partido-pro:hover{
+transform:scale(1.02);
+box-shadow:0 0 20px #22c55e;
+}
+
+.equipos{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+.equipo{
+display:flex;
+flex-direction:column;
+align-items:center;
+font-weight:bold;
+}
+
+.equipo img{
+width:50px;
+margin-bottom:5px;
+}
+
+.vs{
+text-align:center;
+font-size:18px;
+font-weight:bold;
+}
+
+.hora{
+font-size:12px;
+color:#94a3b8;
+}
+
+.apuestas{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.apuestas button{
+flex:1;
+margin:5px;
+background:#334155;
+border:none;
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+color:white;
+transition:0.3s;
+}
+
+.apuestas button:hover{
+background:#22c55e;
+}
+
+/* BOLETO */
+
+.boleto-item{
+background:#334155;
+padding:10px;
+margin-bottom:10px;
+border-radius:8px;
+font-size:14px;
+}
+
+input{
+width:100%;
+padding:10px;
+border:none;
+border-radius:6px;
+margin-top:10px;
+}
+
+.total{
+margin-top:10px;
+font-size:18px;
+color:#22c55e;
+}
+
+.btn-apostar{
+width:100%;
+margin-top:10px;
+padding:12px;
+background:#22c55e;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+}
+
+.btn-apostar:hover{
+background:#16a34a;
+}
+
+/* PUBLICIDAD */
+
+.publicidad{
+margin-top:20px;
+}
+
+.publicidad img{
+width:100%;
+border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+background:#020617;
+margin-top:40px;
+padding:30px;
+}
+
+.footer-contenedor{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.footer-columna{
+max-width:250px;
+}
+
+.footer-columna h4{
+margin-bottom:10px;
+color:#22c55e;
+}
+
+.footer-columna a{
+display:block;
+color:#cbd5f5;
+text-decoration:none;
+margin-bottom:6px;
+font-size:14px;
+}
+
+.footer-columna a:hover{
+color:white;
+}
+
+.redes a{
+margin-right:10px;
+font-size:18px;
+}
+
+.copyright{
+margin-top:20px;
+text-align:center;
+font-size:13px;
+color:#94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.layout{
+flex-direction:column;
+}
+
+.partidos,.boleto{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="volverInicio()" class="btn-volver">⬅ Volver al Inicio</button>
+
+<header>
+⚽ Apuestas Pre-Partido - BetSport.mx
+</header>
+
+<div class="panel-img">
+<img src="img/panel.png" onclick="irMiniJuegos()">
+</div>
+
+<div class="layout">
+
+<div class="partidos" id="lista"></div>
+
+<div class="boleto">
+
+<h3>🎟️ Boleto de Apuestas</h3>
+
+<div id="boletoLista"></div>
+
+<label>Monto a apostar ($)</label>
+<input type="number" id="monto" placeholder="Ejemplo: 200" oninput="calcular()">
+
+<div class="total">
+Ganancia posible: $<span id="ganancia">0.00</span>
+</div>
+
+<button class="btn-apostar">
+Confirmar Apuesta
+</button>
+
+<div class="publicidad">
+<img src="img/publi.png">
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-contenedor">
+
+<div class="footer-columna">
+<h4>Información</h4>
+<a href="#">Sobre Nosotros</a>
+<a href="#">Términos y Condiciones</a>
+<a href="#">Política de Privacidad</a>
+<a href="#">Juego Responsable</a>
+</div>
+
+<div class="footer-columna">
+<h4>Ayuda</h4>
+<a href="#">Centro de ayuda</a>
+<a href="#">Contacto</a>
+<a href="#">Métodos de pago</a>
+</div>
+
+<div class="footer-columna redes">
+<h4>Redes Sociales</h4>
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">Twitter</a>
+<a href="#">YouTube</a>
+</div>
+
+<div class="footer-columna">
+<h4>Seguridad</h4>
+<a href="#">Protección de datos</a>
+<a href="#">Verificación de cuenta</a>
+<a href="#">Licencias</a>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 BetSport.mx | Todos los derechos reservados
+</div>
+
+</footer>
+
+<script>
+
+function volverInicio(){
+window.location.href="principal.html";
+}
+
+function irMiniJuegos(){
+window.location.href="minijuegos.html";
+}
+
+let partidos=[
+
+{
+titulo:"Real Madrid vs Barcelona",
+hora:"20:00",
+logo1:"img/real.png",
+logo2:"img/barcelona.png",
+opciones:[
+{nombre:"Real Madrid",cuota:2.10},
+{nombre:"Empate",cuota:3.40},
+{nombre:"Barcelona",cuota:2.70}
+]
+},
+
+{
+titulo:"Manchester City vs Liverpool",
+hora:"18:30",
+logo1:"img/mancity.png",
+logo2:"img/liverpool.png",
+opciones:[
+{nombre:"Man City",cuota:1.90},
+{nombre:"Empate",cuota:3.60},
+{nombre:"Liverpool",cuota:3.10}
+]
+},
+
+{
+titulo:"América vs Chivas",
+hora:"21:00",
+logo1:"img/america.png",
+logo2:"img/chivas.png",
+opciones:[
+{nombre:"América",cuota:2.00},
+{nombre:"Empate",cuota:3.00},
+{nombre:"Chivas",cuota:3.20}
+]
+}
+
+];
+
+let boleto=[];
+
+function cargar(){
+
+let lista=document.getElementById("lista");
+
+partidos.forEach(partido=>{
+
+let card=document.createElement("div");
+card.className="partido-pro";
+
+card.innerHTML=`
+
+<div class="equipos">
+
+<div class="equipo">
+<img src="${partido.logo1}">
+<span>${partido.opciones[0].nombre}</span>
+</div>
+
+<div class="vs">
+VS<br>
+<span class="hora">${partido.hora}</span>
+</div>
+
+<div class="equipo">
+<img src="${partido.logo2}">
+<span>${partido.opciones[2].nombre}</span>
+</div>
+
+</div>
+
+<div class="apuestas">
+
+<button onclick="apostar('${partido.titulo}','${partido.opciones[0].nombre}',${partido.opciones[0].cuota})">
+${partido.opciones[0].nombre}<br><b>${partido.opciones[0].cuota}</b>
+</button>
+
+<button onclick="apostar('${partido.titulo}','Empate',${partido.opciones[1].cuota})">
+Empate<br><b>${partido.opciones[1].cuota}</b>
+</button>
+
+<button onclick="apostar('${partido.titulo}','${partido.opciones[2].nombre}',${partido.opciones[2].cuota})">
+${partido.opciones[2].nombre}<br><b>${partido.opciones[2].cuota}</b>
+</button>
+
+</div>
+
+`;
+
+lista.appendChild(card);
+
+});
+
+}
+
+function apostar(titulo,opcion,cuota){
+
+boleto.push({titulo,opcion,cuota});
+actualizarBoleto();
+
+}
+
+function actualizarBoleto(){
+
+let lista=document.getElementById("boletoLista");
+lista.innerHTML="";
+
+boleto.forEach(item=>{
+
+let div=document.createElement("div");
+div.className="boleto-item";
+
+div.innerHTML=`
+${item.titulo}<br>
+${item.opcion} | Cuota: ${item.cuota}
+`;
+
+lista.appendChild(div);
+
+});
+
+calcular();
+
+}
+
+function calcular(){
+
+let monto=document.getElementById("monto").value||0;
+
+let totalCuota=1;
+
+boleto.forEach(item=>{
+totalCuota*=item.cuota;
+});
+
+let ganancia=monto*totalCuota;
+
+document.getElementById("ganancia").innerText=ganancia.toFixed(2);
+
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>

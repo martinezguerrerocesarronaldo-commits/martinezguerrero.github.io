@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BetSport.mx | Básquetbol NBA</title>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+margin: 0;
+font-family: 'Segoe UI', Arial, sans-serif;
+background: #020617;
+color: white;
+padding-top: 140px;
+overflow-x: hidden;
+}
+
+header {
+background: #1e293b;
+padding: 10px 0;
+text-align: center;
+box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+position: fixed;
+top: 0;
+width: 100%;
+z-index: 10000;
+}
+
+.bono-top { 
+background: #22c55e; 
+padding: 8px; 
+font-weight: bold; 
+font-size: 13px; 
+border-radius: 6px; 
+margin: 0 auto 8px auto; 
+color: black;
+width: fit-content;
+}
+
+nav { display: flex; justify-content: center; gap: 25px; }
+nav a { color: white; text-decoration: none; font-weight: bold; font-size: 13px; }
+nav a:hover, .active { color: #22c55e; border-bottom: 2px solid #22c55e; }
+
+.layout { display: flex; gap: 15px; padding: 20px; max-width: 1600px; margin: auto; }
+.sidebar { width: 18%; }
+main { width: 64%; }
+
+.anuncio { background: #1e293b; border-radius: 12px; margin-bottom: 15px; overflow: hidden; }
+.anuncio img { width: 100%; display:block; }
+
+.promo-tag { background:#0f172a; padding:10px; text-align:center; color:#22c55e; }
+
+.seccion-nba { background:#1e293b; padding:15px; border-bottom:2px solid #22c55e; display:flex; justify-content:space-between; }
+
+.tabla-basket { width:100%; background:#0f172a; border-collapse: collapse; }
+
+.match-row { border-bottom:1px solid #1e293b; }
+.match-row:hover { background:#1a253a; }
+
+.t-score { text-align:center; padding:15px; width:110px; }
+.puntos { color:#22c55e; font-size:22px; font-weight:bold; }
+
+.equipos-nba { padding:15px; font-weight:bold; width:180px; }
+
+.odds-cell { text-align:center; }
+
+.btn-m {
+background:#020617;
+border:1px solid #334155;
+color:#22c55e;
+padding:8px;
+margin:2px;
+border-radius:6px;
+cursor:pointer;
+}
+.btn-m:hover { background:#22c55e; color:black; }
+
+.liga-bar {
+background:#1e293b;
+margin-top:8px;
+padding:12px;
+cursor:pointer;
+border-left:5px solid #22c55e;
+display:flex;
+justify-content:space-between;
+}
+
+/* BOTON CORREGIDO */
+.btn-volver{
+position:fixed;
+top:150px;
+left:20px;
+background:#22c55e;
+border:none;
+color:black;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+z-index:20000;
+transition:0.2s;
+}
+.btn-volver:hover{
+transform:scale(1.05);
+}
+
+/* BOLETO */
+.ticket-item {
+background:#020617;
+padding:8px;
+margin:6px 0;
+border-radius:6px;
+font-size:12px;
+}
+.ticket-item button {
+float:right;
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:4px;w
+}
+
+footer{
+background:#1e293b;
+padding:30px;
+margin-top:20px;
+}
+
+.footer-contenido{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.footer-col{
+max-width:200px;
+}
+
+.footer-col h3{
+color:#22c55e;
+margin-bottom:10px;
+}
+
+.footer-col a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.footer-col a:hover{
+color:#22c55e;
+}
+
+.footer-col p{
+font-size:14px;
+color:#cbd5f5;
+}
+
+.copy{
+text-align:center;
+margin-top:20px;
+font-size:14px;
+color:#cbd5f5;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+.layout{
+flex-direction:column;
+}
+.sidebar, main{
+width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<button class="btn-volver" onclick="goHome()">⬅ Volver</button>
+
+<header>
+<div class="bono-top">🎁 Bono Activo: $1,000 GRATIS</div>
+<h1>🔥 BetSport.mx</h1>
+<nav>
+<a href="#">FÚTBOL</a>
+<a class="active">BÁSQUETBOL</a>
+<a href="#">CASINO</a>
+</nav>
+</header>
+
+<div class="layout">
+
+<!-- IZQUIERDA -->
+<aside class="sidebar">
+<div class="anuncio">
+<div class="promo-tag">LIGAS</div>
+<div style="padding:15px;">
+<div>🇺🇸 NBA</div>
+<div>🇲🇽 LNBP</div>
+<div>🇪🇺 EUROLIGA</div>
+</div>
+</div>
+<div class="anuncio"><img src="img/raul.png"></div>
+<div class="anuncio"><img src="img/xxx.png"></div>
+<div class="anuncio"><img src="img/formula1.png"></div>
+</aside>
+
+<!-- CENTRO -->
+<main>
+
+<div class="seccion-nba">
+<h2>🏀 NBA EN VIVO</h2>
+</div>
+
+<table class="tabla-basket">
+<tbody>
+<tr class="match-row">
+<td class="t-score"><span class="puntos">88-82</span></td>
+<td class="equipos-nba"><div>Lakers</div><div>Celtics</div></td>
+<td class="odds-cell">
+<button class="btn-m" onclick="addBet('Lakers vs Celtics','-180')">-180</button>
+<button class="btn-m" onclick="addBet('Lakers vs Celtics','+150')">+150</button>
+</td>
+</tr>
+</tbody>
+</table>
+
+<!-- LNBP -->
+<div class="liga-bar" onclick="toggleLiga('lnbp')">🇲🇽 LNBP MÉXICO ⌄</div>
+<div id="lnbp" style="display:none;">
+<table class="tabla-basket"><tbody>
+<tr class="match-row"><td class="t-score"><span class="puntos">20-18</span></td><td class="equipos-nba"><div>Fuerza Regia</div><div>Soles</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Fuerza Regia vs Soles','-150')">-150</button><button class="btn-m" onclick="addBet('Fuerza Regia vs Soles','+130')">+130</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">42-39</span></td><td class="equipos-nba"><div>Abejas</div><div>Halcones</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Abejas vs Halcones','-120')">-120</button><button class="btn-m" onclick="addBet('Abejas vs Halcones','+110')">+110</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">61-64</span></td><td class="equipos-nba"><div>Capitanes</div><div>Dorados</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Capitanes vs Dorados','+105')">+105</button><button class="btn-m" onclick="addBet('Capitanes vs Dorados','-125')">-125</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">80-82</span></td><td class="equipos-nba"><div>Mineros</div><div>Plateros</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Mineros vs Plateros','-140')">-140</button><button class="btn-m" onclick="addBet('Mineros vs Plateros','+120')">+120</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">10-12</span></td><td class="equipos-nba"><div>Astros</div><div>Libertadores</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Astros vs Libertadores','-110')">-110</button><button class="btn-m" onclick="addBet('Astros vs Libertadores','-110')">-110</button></td></tr>
+</tbody></table>
+</div>
+
+<!-- EUROLIGA -->
+<div class="liga-bar" onclick="toggleLiga('euro')">🇪🇺 EUROLIGA ⌄</div>
+<div id="euro" style="display:none;">
+<table class="tabla-basket"><tbody>
+<tr class="match-row"><td class="t-score"><span class="puntos">55-60</span></td><td class="equipos-nba"><div>Real Madrid</div><div>Fenerbahce</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Real Madrid vs Fenerbahce','-130')">-130</button><button class="btn-m" onclick="addBet('Real Madrid vs Fenerbahce','+110')">+110</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">70-68</span></td><td class="equipos-nba"><div>Barcelona</div><div>Olympiacos</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Barcelona vs Olympiacos','-140')">-140</button><button class="btn-m" onclick="addBet('Barcelona vs Olympiacos','+120')">+120</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">44-50</span></td><td class="equipos-nba"><div>Milan</div><div>Anadolu</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Milan vs Anadolu','+100')">+100</button><button class="btn-m" onclick="addBet('Milan vs Anadolu','-120')">-120</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">65-66</span></td><td class="equipos-nba"><div>Bayern</div><div>Maccabi</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Bayern vs Maccabi','-110')">-110</button><button class="btn-m" onclick="addBet('Bayern vs Maccabi','-110')">-110</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">72-70</span></td><td class="equipos-nba"><div>Zalgiris</div><div>Monaco</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Zalgiris vs Monaco','-125')">-125</button><button class="btn-m" onclick="addBet('Zalgiris vs Monaco','+105')">+105</button></td></tr>
+</tbody></table>
+</div>
+
+<!-- ACB -->
+<div class="liga-bar" onclick="toggleLiga('acb')">🇪🇸 ESPAÑA ACB ⌄</div>
+<div id="acb" style="display:none;">
+<table class="tabla-basket"><tbody>
+<tr class="match-row"><td class="t-score"><span class="puntos">60-62</span></td><td class="equipos-nba"><div>Real Madrid</div><div>Valencia</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Real Madrid vs Valencia','-160')">-160</button><button class="btn-m" onclick="addBet('Real Madrid vs Valencia','+140')">+140</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">58-55</span></td><td class="equipos-nba"><div>Barça</div><div>Unicaja</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Barça vs Unicaja','-150')">-150</button><button class="btn-m" onclick="addBet('Barça vs Unicaja','+130')">+130</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">45-49</span></td><td class="equipos-nba"><div>Baskonia</div><div>Murcia</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Baskonia vs Murcia','-120')">-120</button><button class="btn-m" onclick="addBet('Baskonia vs Murcia','+110')">+110</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">70-68</span></td><td class="equipos-nba"><div>Gran Canaria</div><div>Joventut</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Gran Canaria vs Joventut','-110')">-110</button><button class="btn-m" onclick="addBet('Gran Canaria vs Joventut','-110')">-110</button></td></tr>
+<tr class="match-row"><td class="t-score"><span class="puntos">66-64</span></td><td class="equipos-nba"><div>Bilbao</div><div>Zaragoza</div></td><td class="odds-cell"><button class="btn-m" onclick="addBet('Bilbao vs Zaragoza','-130')">-130</button><button class="btn-m" onclick="addBet('Bilbao vs Zaragoza','+110')">+110</button></td></tr>
+</tbody></table>
+</div>
+
+</main>
+
+<!-- DERECHA -->
+<aside class="sidebar">
+<div class="anuncio">
+<h3 style="text-align:center;">🧾 TU BOLETO (<span id="count">0</span>)</h3>
+<div id="bets" style="padding:10px;"></div>
+<div style="padding:10px; border-top:1px solid #334155;">
+Total: $<span id="total">0</span>
+</div>
+</div>
+<div class="anuncio"><img src="img/mmm.jpg"></div>
+<div class="anuncio"><img src="img/bet.png"></div>
+</aside>
+
+</div>
+
+<center>
+<img src="img/lol.png">
+</center>
+
+<footer>
+
+<div class="footer-contenido">
+
+<div class="footer-col">
+<h3>📌 BetSport.mx</h3>
+<p>La mejor plataforma de apuestas deportivas en línea.</p>
+</div>
+
+<div class="footer-col">
+<h3>🔗 Enlaces</h3>
+<a href="#">Inicio</a><br>
+<a href="#">En Vivo</a><br>
+</div>
+
+<div class="footer-col">
+<h3>📄 Legal</h3>
+<a href="#">Términos</a><br>
+<a href="#">Privacidad</a><br>
+<a href="#">Juego Responsable</a>
+</div>
+
+<div class="footer-col">
+<h3>📱 Redes</h3>
+<a href="#">Facebook</a><br>
+<a href="#">Instagram</a><br>
+<a href="#">TikTok</a>
+</div>
+
+<div class="footer-col">
+<h3>📞 Contacto</h3>
+<p>soporte@betsport.mx</p>
+<p>+52 55 1234 5678</p>
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 BetSport.mx | +18 | Juega responsable
+</div>
+
+</footer>
+
+<script>
+let bets = [];
+
+function addBet(match, odd){
+bets.push({match, odd});
+renderBets();
+}
+
+function removeBet(index){
+bets.splice(index,1);
+renderBets();
+}
+
+function renderBets(){
+let container = document.getElementById("bets");
+container.innerHTML = "";
+let total = 0;
+
+bets.forEach((b,i)=>{
+total += 100;
+container.innerHTML += `
+<div class="ticket-item">
+${b.match} (${b.odd})
+<button onclick="removeBet(${i})">X</button>
+</div>`;
+});
+
+document.getElementById("count").innerText = bets.length;
+document.getElementById("total").innerText = total;
+}
+
+function toggleLiga(id){
+let el = document.getElementById(id);
+el.style.display = (el.style.display === "none") ? "block":"none";
+}
+
+function goHome(){
+window.location.replace("principal.html");
+}
+</script>
+
+</body>
+</html>

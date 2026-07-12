@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BetSport.mx</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0f172a;
+color:white;
+padding-top:110px;
+}
+
+/* HEADER */
+
+header{
+background:#1e293b;
+padding:10px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.4);
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+}
+
+.bono{
+background:#22c55e;
+padding:6px;
+font-weight:bold;
+font-size:14px;
+border-radius:6px;
+margin-bottom:8px;
+}
+
+nav a{
+color:white;
+margin:0 12px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#22c55e;
+}
+
+/* 🔥 BOTÓN REGISTRO */
+.auth-buttons{
+position:absolute;
+top:50px;
+right:50px;
+}
+
+.auth-buttons button{
+background:#22c55e;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.auth-buttons button:hover{
+background:#16a34a;
+}
+
+/* BANNER */
+
+.banner{
+background:linear-gradient(to right,#22c54e,#16a34a);
+text-align:center;
+padding:20px;
+font-size:20px;
+font-weight:bold;
+}
+
+/* LAYOUT */
+
+.layout{
+display:flex;
+gap:15px;
+padding:20px;
+}
+
+.sidebar{
+width:18%;
+}
+
+/* MENU */
+
+.menu{
+background:#020617;
+border-radius:12px;
+padding:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+
+.menu-item{
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.menu-item:hover{
+background:#1e293b;
+transform:translateX(5px);
+}
+
+.submenu{
+display:none;
+background:#020617;
+margin-left:15px;
+border-left:2px solid #22c55e;
+padding-left:10px;
+}
+
+.submenu div{
+padding:8px;
+cursor:pointer;
+border-radius:6px;
+transition:0.3s;
+font-size:13px;
+}
+
+.submenu div:hover{
+background:#1e293b;
+transform:translateX(5px);
+}
+
+/* MAIN */
+
+main{
+width:64%;
+}
+
+/* ANUNCIOS */
+
+.anuncio{
+background:#1e293b;
+border-radius:10px;
+margin-bottom:15px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.anuncio img{
+width:100%;
+display:block;
+cursor:pointer;
+}
+
+.anuncio-horizontal{
+background:#334155;
+padding:10px;
+margin-top:15px;
+border-radius:8px;
+text-align:center;
+font-weight:bold;
+}
+
+/* SECCIONES */
+
+section{
+background:#1e293b;
+padding:20px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+/* BOTONES */
+
+button{
+background:#22c55e;
+border:none;
+padding:10px 16px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+margin-top:10px;
+transition:0.3s;
+}
+
+button:hover{
+background:#16a34a;
+transform:scale(1.05);
+}
+
+/* TABLA */
+
+.table-live {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0 8px;
+margin-top: 15px;
+}
+
+.table-live th {
+font-size: 11px;
+color: #94a3b8;
+text-transform: uppercase;
+padding-bottom: 10px;
+}
+
+.row-partido {
+background: #0f172a;
+}
+
+.row-partido td {
+padding: 12px 8px;
+font-size: 13px;
+}
+
+.row-partido td:first-child { border-radius: 8px 0 0 8px; text-align: left; }
+.row-partido td:last-child { border-radius: 0 8px 8px 0; }
+
+.live-tag {
+background: #ef4444;
+font-size: 9px;
+padding: 2px 4px;
+border-radius: 3px;
+margin-right: 5px;
+}
+
+.btn-momio {
+background: #1e293b;
+border: 1px solid #334155;
+color: #22c55e;
+padding: 6px;
+border-radius: 4px;
+width: 55px;
+font-size: 12px;
+cursor: pointer;
+font-weight: bold;
+}
+
+.btn-momio:hover {
+background: #22c55e;
+color: white;
+}
+
+.score-v {
+color: #22c55e;
+font-weight: bold;
+margin-left: 5px;
+}
+
+/* FOOTER */
+
+footer{
+background:#1e293b;
+padding:30px;
+margin-top:20px;
+}
+
+.footer-contenido{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.footer-col{
+max-width:200px;
+}
+
+.footer-col h3{
+color:#22c55e;
+margin-bottom:10px;
+}
+
+.footer-col a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.footer-col a:hover{
+color:#22c55e;
+}
+
+.footer-col p{
+font-size:14px;
+color:#cbd5f5;
+}
+
+.copy{
+text-align:center;
+margin-top:20px;
+font-size:14px;
+color:#cbd5f5;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+.layout{
+flex-direction:column;
+}
+.sidebar, main{
+width:100%;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="bono">🎁 Bono exclusivo: ¡Recibe $1000 pesos!</div>
+<h1>🔥 BetSport.mx</h1>
+
+<!-- 🔥 BOTÓN REGISTRO -->
+<div class="auth-buttons">
+  <button onclick="irlogin()">Registro</button>
+  <button onclick="irsesion()">Iniciar Sesion</button>
+</div>
+
+<nav>
+<a href="#prepartido">Pre-Partido</a>
+<a href="#envivo">En Vivo</a>
+<a href="#">Basquetbol</a>
+<a href="#">eSport</a>
+</nav>
+</header>
+
+<section class="banner">
+🎁 Bono de Bienvenida 100% hasta $5,000
+</section>
+
+<div class="layout">
+
+<aside class="sidebar">
+<div class="menu">
+
+<div class="menu-item" onclick="toggleMenu('futbolMenu')">⚽ Fútbol</div>
+
+<div id="futbolMenu" class="submenu">
+<div onclick="abrirEnVivo()">🔴 En Vivo</div>
+<div onclick="abrirPrePartido()">📊 Pre-Partido</div>
+</div>
+
+<div class="menu-item" onclick="abrirBasquetbol()">🏀 Básquetbol</div>
+<div class="menu-item" onclick="abrirTenis()">🎾 Tenis</div>
+<div class="menu-item" onclick="abrirBoxeo()">🥊 Boxeo</div>
+<div class="menu-item" onclick="abrirFormula()">🏎 Formula 1</div>
+
+</div>
+
+<div class="anuncio"><img src="img/lol.png"></div>
+<div class="anuncio"><img src="img/raul.png"></div>
+</aside>
+
+<main>
+
+<section id="prepartido">
+<h2>⚽ Apuestas Pre-Partido</h2>
+<p>Explora los mejores eventos antes de que comiencen.</p>
+<button onclick="abrirPrePartido()">Ver Apuestas</button>
+<div class="anuncio-horizontal">💰 Tu próxima gran victoria empieza aquí</div>
+</section>
+
+<section id="envivo">
+<h2>🔴 Apuestas En Vivo</h2>
+
+<table class="table-live">
+<thead>
+<tr>
+<th>Evento</th>
+<th>Ganador</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr class="row-partido">
+<td>⚽ Inter Miami 1 - 0 Nashville <br><small><span class="live-tag">VIVO</span> 58'</small></td>
+<td><button class="btn-momio">-385</button><button class="btn-momio">+360</button></td>
+<td><button class="btn-momio">O 2.5</button></td>
+
+<tr class="row-partido">
+<td>⚽ Real Madrid 2 - 2 Barcelona <br><small><span class="live-tag">VIVO</span> 72'</small></td>
+<td><button class="btn-momio">+120</button><button class="btn-momio">+210</button></td>
+<td><button class="btn-momio">O 3.5</button></td>
+</tr>
+
+<tr class="row-partido">
+<td>⚽ Man City 3 - 1 Arsenal <br><small><span class="live-tag">VIVO</span> 80'</small></td>
+<td><button class="btn-momio">-250</button><button class="btn-momio">+400</button></td>
+<td><button class="btn-momio">O 4.5</button></td>
+</tr>
+
+<tr class="row-partido">
+<td>⚽ PSG 0 - 1 Bayern <br><small><span class="live-tag">VIVO</span> 35'</small></td>
+<td><button class="btn-momio">+300</button><button class="btn-momio">-150</button></td>
+<td><button class="btn-momio">O 2.5</button></td>
+</tr>
+
+</tbody>
+</table>
+
+<button onclick="abrirEnVivo()">Ver Todos los Eventos</button>
+
+</section>
+
+</main>
+
+<aside class="sidebar">
+<div class="anuncio"><img src="img/kk.jpg"></div>
+<div class="anuncio"><img src="img/xxx.png"></div>
+<div class="anuncio"><img src="img/mmm.jpg"></div>
+</aside>
+
+</div>
+
+<footer>
+<div class="footer-contenido">
+<div class="footer-col">
+<h3>📌 BetSport.mx</h3>
+<p>La mejor plataforma de apuestas deportivas en línea.</p>
+</div>
+
+<div class="footer-col">
+<h3>🔗 Enlaces</h3>
+<a href="#">Inicio</a><br>
+<a href="#">En Vivo</a><br>
+</div>
+
+<div class="footer-col">
+<h3>📄 Legal</h3>
+<a href="#">Términos</a><br>
+<a href="#">Privacidad</a><br>
+<a href="#">Juego Responsable</a>
+</div>
+
+<div class="footer-col">
+<h3>📱 Redes</h3>
+<a href="#">Facebook</a><br>
+<a href="#">Instagram</a><br>
+<a href="#">TikTok</a>
+</div>
+
+<div class="footer-col">
+<h3>📞 Contacto</h3>
+<p>soporte@betsport.mx</p>
+<p>+52 55 1234 5678</p>
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 BetSport.mx | +18 | Juega responsable
+</div>
+</footer>
+
+<script>
+
+function irsesion(){
+window.location.href="sesion.html";
+}
+function irlogin(){
+window.location.href="login.html";
+}
+
+function toggleMenu(id){
+let menu=document.getElementById(id);
+menu.style.display = menu.style.display==="block"?"none":"block";
+}
+
+function abrirPrePartido(){
+window.location.href="prepartido.html";
+}
+
+function abrirEnVivo(){
+window.location.href="envivo.html";
+}
+
+function abrirBasquetbol(){
+window.location.href="basquetbol.html";
+}
+function abrirTenis(){
+window.location.href="tenis.html";
+}
+function abrirBoxeo(){
+window.location.href="box.html";
+}
+function abrirFormula(){
+window.location.href="formula.html";
+}
+
+</script>
+
+</body>
+</html>

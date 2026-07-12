@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depósito - BetSport.mx</title>
+
+<style>
+
+body{
+  font-family: Arial;
+  background:#0f172a;
+  color:white;
+  margin:0;
+}
+
+header{
+  background:#1e293b;
+  padding:15px;
+  text-align:center;
+}
+
+.container{
+  max-width:600px;
+  margin:40px auto;
+  background:#1e293b;
+  padding:25px;
+  border-radius:10px;
+}
+
+h2{
+  text-align:center;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:5px;
+  border:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#22c55e;
+  border:none;
+  color:white;
+  font-weight:bold;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#16a34a;
+}
+
+.tarjetas{
+  display:flex;
+  justify-content:space-around;
+  margin:15px 0;
+}
+
+.tarjetas img{
+  width:80px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>💰 Depósito - BetSport.mx</h1>
+</header>
+
+<div class="container">
+
+<h2>Selecciona método de pago</h2>
+
+<div class="tarjetas">
+<img src="img/visa.png">
+<img src="img/mastercard.png">
+<img src="img/paypalll.jpg">
+
+</div>
+
+<label>Método de pago</label>
+<select>
+<option>Visa</option>
+<option>Mastercard</option>
+<option>PayPal</option>
+<option>OXXO</option>
+<option>SPEI</option>
+</select>
+
+<label>Número de tarjeta</label>
+<input type="text" placeholder="1234 5678 9012 3456">
+
+<label>Nombre del titular</label>
+<input type="text" placeholder="Nombre completo">
+
+<label>Monto</label>
+<input type="number" placeholder="$">
+
+<button onclick="depositar()">Depositar ahora</button>
+
+<br><br>
+
+<button onclick="volverInicio()" class="btn-volver">⬅ Volver al Inicio</button>
+
+<script>
+function volverInicio(){
+  window.location.href = "principal.html";
+}
+</script>
+
+<p id="mensaje"></p>
+
+</div>
+
+<script>
+
+function depositar(){
+
+document.getElementById("mensaje").innerHTML =
+"✅ Depósito realizado correctamente";
+
+
+}
+
+</script>
+
+</body>
+</html>
+

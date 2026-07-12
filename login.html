@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Usuario</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #020617; /* fondo negro */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+    .container {
+      background: #0b0f1a; /* gris muy oscuro */
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,255,0,0.3);
+      width: 350px;
+    }
+    header button{
+position:absolute;
+left:20px;
+top:10px;
+background:#22c55e;
+border:none;
+padding:8px 15px;
+border-radius:8px;
+color:black;
+cursor:pointer;
+font-weight:bold;
+}
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00ff00; /* verde */
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #00ff00;
+      background: #020617;
+      color: #fff;
+    }
+    input::placeholder {
+      color: #00ff00;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #00ff00; /* verde */
+      border: none;
+      color: #020617;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00cc00;
+    }
+    .message {
+      text-align: center;
+      margin-top: 12px;
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="anuncio"><img src="img/lol.png"></div>
+  <header>
+<button onclick="window.location.href='principal.html'">⬅ Volver</button>
+</header>
+<div class="container">
+  <h2>Registro</h2>
+  <form id="formRegistro">
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="email" name="correo" placeholder="Correo" required>
+    <input type="password" name="contrasena" placeholder="Contraseña" required>
+    <button type="submit">Registrarse</button>
+  </form>
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+const URL = "http://localhost:3000"; // servidor Node.js
+
+const form = document.getElementById("formRegistro");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  try {
+    const res = await fetch(`${URL}/registro`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    if (res.ok) {
+      message.style.color = "#00ff00";
+      message.textContent = result.mensaje;
+      form.reset();
+    } else {
+      message.style.color = "red";
+      message.textContent = result.mensaje;
+    }
+
+  } catch (error) {
+    console.error(error);
+    message.style.color = "red";
+    message.textContent = "Error al conectar con el servidor";
+  }
+});
+</script>
+</body>
+</html>
